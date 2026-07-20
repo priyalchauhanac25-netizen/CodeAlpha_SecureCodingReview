@@ -1,0 +1,33 @@
+SECURE CODING REVIEW
+
+Application:
+Simple Login System (Python)
+
+Security Vulnerabilities Identified:
+
+1. Hardcoded Credentials
+- The username and password are directly written in the source code.
+- This is insecure because anyone with access to the code can see them.
+
+2. Plain Text Password
+- The password is stored and compared as plain text.
+- Passwords should always be stored in hashed form.
+
+3. No Input Validation
+- The program accepts any input without checking its format or length.
+
+4. No Login Attempt Limit
+- Users can try unlimited passwords.
+- This makes brute-force attacks possible.
+
+5. No Logging
+- Failed login attempts are not recorded.
+- Logging helps detect suspicious activity.
+
+Recommendations:
+
+- Store passwords securely using hashing.
+- Avoid hardcoded usernames and passwords.
+- Validate all user inputs.
+- Limit failed login attempts.
+- Maintain login logs for monitoring.
